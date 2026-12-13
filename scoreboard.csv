@@ -11,3 +11,6 @@
 ,,,,,,
 8,Part 3- generate a dockerfile.model,Claude (Opus 5.5),yes,checked site,3 seconds,"image size= model’s is slightly bigger.
 Hosted the site perfectly, nothing was added that I didn’t ask for."
+10,Review the PR,qwen3:8b,partially,Listed script error instead of gitignore.,20 seconds,
+,,DeepSeek,partially,Listed location/api/ having unclosed bracket,5 seconds,
+,,Claude (Opus 5.5),partially,Listed script error instead of gitignore.,3 seconds,
