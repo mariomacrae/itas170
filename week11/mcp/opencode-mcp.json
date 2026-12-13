@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "itas170": {
+      "type": "local",
+      "command": [
+        "uv", "run", "--with", "fastmcp", "--with", "tiktoken",
+        "week11/mcp/server.py"
+      ],
+      "enabled": true
+    }
+  }
+}
