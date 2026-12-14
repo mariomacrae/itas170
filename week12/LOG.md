@@ -1,0 +1,11 @@
+# LOG.md — Week 12 AI assistant log
+
+Assistant: Claude (Cowork)
+
+Hands-only parts (Part 1 scan and the Part 4 audit) were not done with the assistant.
+
+| # | Prompt | What the assistant responded | How I checked |
+|---|--------|------------------------------|---------------|
+| 1 | "From an assignment I'm finishing: Then do it for real: find a tool you actually download … download it and its published hash, and verify it. Record the command and the result. How do I do this?" (Part 2) | Suggested `uv`, because its GitHub releases publish a `.sha256` file next to every download. Gave the commands: `curl -LO` the `uv-x86_64-unknown-linux-gnu.tar.gz` file and its `.sha256` file, `cat` the hash, then `sha256sum -c`. Ran them in its own workspace first and got `OK` (hash `0bfe1e13…dceab`). Gave the Mac (`shasum -a 256 -c`) and Windows (`Get-FileHash`) versions. Said what to record, and that a matching hash proves the file wasn't changed in transit but not that the source is honest, because the hash comes from the same release page (signatures cover that). | Ran the commands myself|
+| 2 | "Here is the rest of the assignment, can you help me with the compose.yml part?" (uploaded the Lab 12 handout; Part 3) | Asked for access to my `week12` and `week09` folders and read `harden/compose.yml`, my week 9 `compose.yml`, `Dockerfile`, nginx config, `ports.md` and `deploy.md`. Showed my week 9 `compose.yml` with the hardening lines added to `web` only: `read_only`, `tmpfs` (`/var/cache/nginx`, `/var/run`), `no-new-privileges`, `cap_drop: ALL`, `cap_add` (`NET_BIND_SERVICE`, `CHOWN`, `SETUID`, `SETGID`). Said to keep `build: .` and port 8080, because the pretend host maps `127.0.0.1:9080` to 8080 inside it. Gave the test and redeploy commands. Explained what each line prevents and what still isn't prevented: nginx can still read everything in the image, including `.htpasswd`, still has network access, and the image itself can have bugs. Explained who can reach the site (only my machine, because of `127.0.0.1`) and what a one-phone tailnet rule would say. Couldn't test it, because its workspace had no Docker daemon. It didn't change my files. |Gave access, added the sentences |
+| 3 | "create LOG.md for this session" | Created this file in `week12/`, in the same format as my week 9 log. |-

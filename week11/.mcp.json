@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "itas170": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "fastmcp",
+        "--with",
+        "tiktoken",
+        "week11/mcp/server.py"
+      ],
+      "env": {}
+    }
+  }
+}
