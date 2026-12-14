@@ -1,0 +1,32 @@
+# compose.yml — two services, one network. Hardened in week 12.
+#
+#   docker compose up -d --build     start (building the web image)
+#   docker compose ps                what is running
+#   docker compose logs -f web       follow the web server's log
+#   docker compose down              stop and remove everything
+#
+# On the Docker host, change "8080" to YOUR assigned port from ports.md.
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - whoami
+    read_only: true                    # the root filesystem cannot be written
+    tmpfs:                             # ...except the two places nginx must write
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true         # no setuid escalation inside
+    cap_drop:
+      - ALL                            # start with no capabilities at all
+    cap_add:                           # ...and add back only what nginx needs
+      - NET_BIND_SERVICE
+      - CHOWN
+      - SETUID
+      - SETGID
+  whoami:
+    image: traefik/whoami
+      
+      
