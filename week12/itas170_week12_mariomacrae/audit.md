@@ -37,7 +37,7 @@ of this course lives in **Protect**. Notice how thin **Detect** and
 |---|---|---|---|---|
 | 5 | Password manager in use, master passphrase memorised and nowhere else | which one; how many items in it |Yes, memorized |Bitwarden, 4 items |
 | 6 | GitHub, Tailscale, the Team seat, Hugging Face: each behind a *generated* password, none reused | open each item in the vault; the generator made it |Yes for GitHub, not for Team seat. Did not reuse anything. |GitHub is only in the vault, password is generated. |
-| 7 | Two-factor authentication on GitHub **and** Tailscale **and** the Team seat | each account's security page; `gh auth status` for GitHub |Only for github|
+| 7 | Two-factor authentication on GitHub **and** Tailscale **and** the Team seat | each account's security page; `gh auth status` for GitHub |Only for github|2FA on for github, all sessions recognized. Recovery code saved. Could update Claude password.
 |
 | 8 | The SSH private key has a passphrase, and `~/.ssh` is 700 with private keys 600 | `ssh-keygen -y -f ~/.ssh/id_ed25519` asks for one (Ctrl+C after); `stat -c '%a %n' ~/.ssh ~/.ssh/*` |Yes, ssh is 700/private is 600 |Ssh keygen asks for passphrase |
 | 9 | `.env` is ignored and has never been committed — in **every** folder | `git check-ignore -v .env week09/tailnet/.env`; `git log --all --oneline -- '*.env'` is empty |Yes |Git log empty of any .env |
@@ -58,7 +58,7 @@ of this course lives in **Protect**. Notice how thin **Detect** and
 
 | # | check | how | result | action |
 |---|---|---|---|---|
-| 17 | **The drill.** Your week 9 Tailscale auth key is on a public page right now. Write the steps, **in order**, and who you tell | no commands — think it through and write it down. Part 1's lesson is the first step, and it is not "delete the file" | | |
+| 17 | **The drill.** Your week 9 Tailscale auth key is on a public page right now. Write the steps, **in order**, and who you tell | no commands — think it through and write it down. Part 1's lesson is the first step, and it is not "delete the file" |1. Tell the instructor within minutes as well as anyone on the tailnet. 2. Look at Tailnet's admin console and see what devices joined. Remove any unauthorized devices. 3. Generate a new key and keep it in the vault. Never have it in a public area, never push it to git. Update the pretend host so it still works. 4. Update the example file to have a placeholder that doesn't look real. Rewriting git history is generally unnecessary because the threat would already have been neutralized. 5. Using gitleaks with a custom rule would catch the error next time. In the case of a public repo, Github's secret scanning would have caught it only after push.| |
 
 ## Recover — getting back
 
